@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="{{ lang|default('en') }}"
+      dir="{{ 'rtl' if is_rtl|default(false) else 'ltr' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ 'إنشاء حساب | FloraSense AI' if lang == 'ar' else 'Create Account | FloraSense AI' }}
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #102c22, #244c36);
+            padding: 20px;
+        }
+
+        .register-box {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px #0004;
+        }
+
+        h1 {
+            color: #234b35;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #777;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #294c37;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dfd5;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #398354;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #28583b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #193e29;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .message a {
+            color: #28583b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .message a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            background: #ffe8e8;
+            color: #a52b2b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .language-switch {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .language-switch a {
+            color: #28583b;
+            border: 1px solid #c6a56b;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .language-switch a:hover {
+            background: #28583b;
+            color: white;
+        }
+
+        body[dir="rtl"] {
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body[dir="rtl"] input {
+            text-align: right;
+        }
+
+        @media (max-width: 480px) {
+            .register-box {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <div class="language-switch">
+        {% if lang == 'ar' %}
+            <a href="{{ url_for('set_language', lang='en') }}">English</a>
+        {% else %}
+            <a href="{{ url_for('set_language', lang='ar') }}">العربية</a>
+        {% endif %}
+    </div>
+
+    <h1>🌿 FloraSense AI</h1>
+
+    <p class="subtitle">
+        {{ 'أنشئ حسابك' if lang == 'ar' else 'Create your account' }}
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('register') }}" method="POST">
+
+        <label>
+            {{ 'الاسم الكامل' if lang == 'ar' else 'Full Name' }}
+        </label>
+
+        <input
+            type="text"
+            name="full_name"
+            placeholder="{{ 'أدخل اسمك الكامل' if lang == 'ar' else 'Enter your full name' }}"
+            required
+        >
+
+        <label>
+            {{ 'البريد الإلكتروني' if lang == 'ar' else 'Email Address' }}
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="{{ 'أدخل بريدك الإلكتروني' if lang == 'ar' else 'Enter your email' }}"
+            required
+        >
+
+        <label>
+            {{ 'كلمة المرور' if lang == 'ar' else 'Password' }}
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="{{ 'أنشئ كلمة مرور' if lang == 'ar' else 'Create a password' }}"
+            minlength="8"
+            required
+        >
+
+        <label>
+            {{ 'تأكيد كلمة المرور' if lang == 'ar' else 'Confirm Password' }}
+        </label>
+
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="{{ 'أعد إدخال كلمة المرور' if lang == 'ar' else 'Confirm your password' }}"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">
+            {{ 'إنشاء حساب' if lang == 'ar' else 'Create Account' }}
+        </button>
+
+    </form>
+
+    <p class="message">
+        {{ 'لديك حساب بالفعل؟' if lang == 'ar' else 'Already have an account?' }}
+        <br>
+        <a href="{{ url_for('login') }}">
+            {{ 'تسجيل الدخول' if lang == 'ar' else 'Login' }}
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

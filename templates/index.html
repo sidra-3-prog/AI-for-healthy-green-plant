@@ -1,0 +1,1658 @@
+
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if is_rtl else 'ltr' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraSense AI | Intelligent Plant Care</title>
+
+    <meta name="description"
+          content="FloraSense AI - Intelligent Plant Disease Detection and Care">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #183c2b;
+            --green-light: #315e42;
+            --gold: #c6a56b;
+            --cream: #f8f7f0;
+            --white: #ffffff;
+            --text: #27352b;
+            --muted: #777f76;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        body[dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(248, 247, 240, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e9e7dc;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--green);
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #536056;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-login {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .nav-register {
+            background: var(--green);
+            color: white;
+            padding: 10px 17px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-register:hover {
+            background: var(--green-light);
+        }
+
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px;
+            border: 1px solid #deded2;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .language-switch a {
+            font-size: 12px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .language-switch a.active {
+            background: var(--green);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 27px;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 690px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(13, 38, 25, 0.94),
+                    rgba(13, 38, 25, 0.58),
+                    rgba(13, 38, 25, 0.15)
+                ),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        body[dir="rtl"] .hero {
+            background:
+                linear-gradient(
+                    270deg,
+                    rgba(13, 38, 25, 0.94),
+                    rgba(13, 38, 25, 0.58),
+                    rgba(13, 38, 25, 0.15)
+                ),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            color: #e2c38a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 6vw, 75px);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        body[dir="rtl"] .hero h1,
+        body[dir="rtl"] .section-heading h2,
+        body[dir="rtl"] .about-text h2,
+        body[dir="rtl"] .diagnosis-text h2,
+        body[dir="rtl"] .account-content h2,
+        body[dir="rtl"] .contact-info h2 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .hero h1 span {
+            color: #dfc18a;
+        }
+
+        .hero p {
+            max-width: 570px;
+            color: #e4e9e2;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 25px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #182d20;
+        }
+
+        .btn-gold:hover {
+            background: #ddc18e;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #ffffffa8;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--green);
+        }
+
+        /* STATS */
+
+        .stats {
+            background: var(--green);
+            color: white;
+            padding: 32px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat-item h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #dfc18a;
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            color: #d4ded4;
+            letter-spacing: 1px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            color: #a1814b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 46px);
+            color: var(--green);
+            line-height: 1.3;
+            margin: 15px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            min-height: 440px;
+            border-radius: 8px;
+            background:
+                url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85")
+                center/cover;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 42px;
+            line-height: 1.3;
+            margin: 15px 0 22px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .about-points {
+            margin-top: 25px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .about-point {
+            color: var(--green);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .about-point span {
+            color: var(--gold);
+            margin: 0 8px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: #efefe6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 34px 28px;
+            border-radius: 7px;
+            border: 1px solid #e9e9df;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px #1b382315;
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: #edf3e9;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            color: var(--green);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 62px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #e5c58c;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* DIAGNOSIS */
+
+        .diagnosis-section {
+            background: var(--green);
+            color: white;
+        }
+
+        .diagnosis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .diagnosis-text .section-label {
+            color: #dfc18a;
+        }
+
+        .diagnosis-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            line-height: 1.3;
+            margin: 18px 0;
+        }
+
+        .diagnosis-text p {
+            color: #d4ded4;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .diagnosis-list {
+            color: #e4d2aa;
+            font-size: 14px;
+            margin-top: 22px;
+            line-height: 2.2;
+        }
+
+        .upload-card {
+            background: #fffdf5;
+            color: var(--text);
+            border-radius: 9px;
+            padding: 38px;
+        }
+
+        .upload-card h3 {
+            color: var(--green);
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .upload-card > p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .upload-area {
+            border: 2px dashed #c8d3c4;
+            background: #f6f8f1;
+            border-radius: 8px;
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 37px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area strong {
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        .upload-area small {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        #image {
+            display: none;
+        }
+
+        #preview {
+            display: none;
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            margin-top: 18px;
+            border-radius: 7px;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: var(--green);
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .upload-button {
+            width: 100%;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .upload-note {
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        /* ACCOUNT */
+
+        .account-section {
+            background: #eeefe6;
+            text-align: center;
+        }
+
+        .account-content {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .account-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 44px;
+            margin: 16px 0;
+        }
+
+        .account-content p {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .account-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .account-login {
+            background: var(--green);
+            color: white;
+        }
+
+        .account-register {
+            background: var(--gold);
+            color: #1d3224;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: var(--green);
+            margin: 15px 0;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .contact-details {
+            margin-top: 28px;
+            display: grid;
+            gap: 15px;
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            background: #fff;
+            border: 1px solid #e1e4d9;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            width: fit-content;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102c20;
+            color: white;
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-content p {
+            color: #bdc9bf;
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: #d4ded4;
+        }
+
+        /* RTL SUPPORT */
+
+        body[dir="rtl"] .nav-links {
+            flex-direction: row;
+        }
+
+        body[dir="rtl"] .about-grid,
+        body[dir="rtl"] .diagnosis-grid,
+        body[dir="rtl"] .contact-grid {
+            direction: rtl;
+        }
+
+        body[dir="rtl"] .about-point,
+        body[dir="rtl"] .diagnosis-list {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .upload-area,
+        body[dir="rtl"] .upload-card {
+            text-align: center;
+        }
+
+        body[dir="rtl"] .contact-form input,
+        body[dir="rtl"] .contact-form textarea {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .contact-form button {
+            margin-right: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .navbar {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar {
+                min-height: 72px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--cream);
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            body[dir="rtl"] .nav-links {
+                align-items: flex-start;
+            }
+
+            .nav-actions {
+                gap: 8px;
+            }
+
+            .nav-register {
+                padding: 9px 10px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .section-padding {
+                padding: 70px 0;
+            }
+
+            .about-grid,
+            .diagnosis-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 320px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagnosis-text h2,
+            .about-text h2,
+            .account-content h2 {
+                font-size: 35px;
+            }
+
+            .upload-card {
+                padding: 25px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .language-switch a {
+                font-size: 11px;
+                padding: 5px;
+            }
+
+            .nav-login {
+                font-size: 12px;
+            }
+
+            .nav-register {
+                font-size: 11px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            🌿 FloraSense<span>AI</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">
+                {{ 'الرئيسية' if is_rtl else 'Home' }}
+            </a>
+
+            <a href="#about">
+                {{ 'من نحن' if is_rtl else 'About' }}
+            </a>
+
+            <a href="#features">
+                {{ 'المميزات' if is_rtl else 'Features' }}
+            </a>
+
+            <a href="#how-it-works">
+                {{ 'كيف يعمل' if is_rtl else 'How It Works' }}
+            </a>
+
+            <a href="#diagnosis">
+                {{ 'كشف الأمراض' if is_rtl else 'AI Diagnosis' }}
+            </a>
+
+            <a href="#contact">
+                {{ 'اتصل بنا' if is_rtl else 'Contact' }}
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <div class="language-switch">
+
+                <a href="{{ url_for('set_language', lang='en') }}"
+                   class="{{ 'active' if lang == 'en' else '' }}">
+                    EN
+                </a>
+
+                <a href="{{ url_for('set_language', lang='ar') }}"
+                   class="{{ 'active' if lang == 'ar' else '' }}">
+                    AR
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('login') }}" class="nav-login">
+                {{ 'دخول' if is_rtl else 'Login' }}
+            </a>
+
+            <a href="{{ url_for('register') }}" class="nav-register">
+                {{ 'إنشاء حساب' if is_rtl else 'Sign Up' }}
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                {{ 'الذكاء الاصطناعي والزراعة الذكية' if is_rtl else 'Artificial Intelligence & Smart Agriculture' }}
+            </div>
+
+            {% if is_rtl %}
+
+                <h1>
+                    مستقبل أكثر صحة<br>
+                    يبدأ من <span>كل ورقة نبات.</span>
+                </h1>
+
+                <p>
+                    اكتشف طريقة أكثر ذكاءً للعناية بنباتاتك.
+                    يستخدم FloraSense AI الذكاء الاصطناعي للتعرف
+                    على أمراض النباتات وتقديم توصيات ذكية للعناية بها.
+                </p>
+
+            {% else %}
+
+                <h1>
+                    A Healthier Future<br>
+                    Starts With <span>Every Leaf.</span>
+                </h1>
+
+                <p>
+                    Discover a smarter way to care for your plants.
+                    FloraSense AI uses artificial intelligence to identify
+                    plant diseases and provide intelligent care recommendations.
+                </p>
+
+            {% endif %}
+
+            <div class="hero-buttons">
+
+                <a href="#diagnosis" class="btn btn-gold">
+                    {{ 'ابدأ التشخيص ←' if is_rtl else 'Start Diagnosis →' }}
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    {{ 'اكتشف FloraSense' if is_rtl else 'Discover FloraSense' }}
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div class="stat-item">
+            <h2>15</h2>
+            <p>
+                {{ 'فئة من أمراض النباتات المدعومة' if is_rtl else 'SUPPORTED PLANT DISEASE CLASSES' }}
+            </p>
+        </div>
+
+        <div class="stat-item">
+            <h2>AI</h2>
+            <p>
+                {{ 'تحليل ذكي للصور' if is_rtl else 'INTELLIGENT IMAGE ANALYSIS' }}
+            </p>
+        </div>
+
+        <div class="stat-item">
+            <h2>24/7</h2>
+            <p>
+                {{ 'متاح عندما تحتاج إليه' if is_rtl else 'AVAILABLE WHEN YOU NEED IT' }}
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section-padding" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image"></div>
+
+        <div class="about-text">
+
+            <span class="section-label">
+                {{ 'حول FLORASENSE AI' if is_rtl else 'ABOUT FLORASENSE AI' }}
+            </span>
+
+            {% if is_rtl %}
+
+                <h2>التكنولوجيا تلتقي بالطبيعة.</h2>
+
+                <p>
+                    النباتات ضرورية لبيئتنا ومستقبلنا.
+                    ومع ذلك، قد يكون التعرف المبكر على أمراض النباتات أمراً صعباً.
+                </p>
+
+                <p>
+                    FloraSense AI هو نظام ذكي للكشف عن أمراض النباتات،
+                    يساعد المستخدمين على تحليل صور الأوراق والتعرف
+                    على الأمراض المحتملة واكتشاف توصيات مفيدة للعناية بالنباتات.
+                </p>
+
+            {% else %}
+
+                <h2>Technology Meets Nature.</h2>
+
+                <p>
+                    Plants are essential to our environment and our future.
+                    However, identifying plant diseases early can be difficult.
+                </p>
+
+                <p>
+                    FloraSense AI is an intelligent plant disease detection
+                    system designed to help users analyze leaf images,
+                    recognize possible diseases, and discover useful care
+                    recommendations.
+                </p>
+
+            {% endif %}
+
+            <div class="about-points">
+
+                <div class="about-point">
+                    <span>✦</span>
+                    {{ 'الكشف عن أمراض النباتات بالذكاء الاصطناعي' if is_rtl else 'AI-powered plant disease detection' }}
+                </div>
+
+                <div class="about-point">
+                    <span>✦</span>
+                    {{ 'معلومات واضحة وسهلة عن الأمراض' if is_rtl else 'Clear and accessible disease information' }}
+                </div>
+
+                <div class="about-point">
+                    <span>✦</span>
+                    {{ 'توصيات ذكية للعناية بالنباتات' if is_rtl else 'Intelligent plant care recommendations' }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section-padding features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                {{ 'مميزاتنا' if is_rtl else 'OUR FEATURES' }}
+            </span>
+
+            <h2>
+                {{ 'كل ما تحتاجه نباتاتك.' if is_rtl else 'Everything Your Plants Need.' }}
+            </h2>
+
+            <p>
+                {{ 'اكتشف أدوات ذكية تجعل مراقبة صحة النباتات أسهل وأكثر سهولة.' if is_rtl else 'Explore intelligent tools designed to make plant health monitoring easier and more accessible.' }}
+            </p>
+
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>
+                    {{ 'كشف الأمراض بالذكاء الاصطناعي' if is_rtl else 'AI Disease Detection' }}
+                </h3>
+                <p>
+                    {{ 'تحليل صور أوراق النباتات باستخدام شبكة عصبية التفافية مدربة.' if is_rtl else 'Analyze plant leaf images using a trained Convolutional Neural Network.' }}
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>
+                    {{ 'التوقعات الذكية' if is_rtl else 'Smart Predictions' }}
+                </h3>
+                <p>
+                    {{ 'عرض أكثر ثلاثة توقعات احتمالاً مع نسب ثقة النموذج.' if is_rtl else 'View the three most likely predictions with their model confidence scores.' }}
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>
+                    {{ 'معلومات الأمراض' if is_rtl else 'Disease Information' }}
+                </h3>
+                <p>
+                    {{ 'اكتشف الأعراض والوصف والمعلومات المفيدة حول أمراض النباتات.' if is_rtl else 'Discover symptoms, descriptions, and useful information about plant diseases.' }}
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>
+                    {{ 'اقتراحات العلاج' if is_rtl else 'Treatment Suggestions' }}
+                </h3>
+                <p>
+                    {{ 'استكشف معلومات تعليمية حول العلاج والتوصيات الكيميائية.' if is_rtl else 'Explore educational treatment information and chemical product recommendations.' }}
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>
+                    {{ 'نصائح الوقاية' if is_rtl else 'Prevention Advice' }}
+                </h3>
+                <p>
+                    {{ 'تعلم طرقاً عملية للحد من مخاطر الأمراض والحفاظ على نباتات صحية.' if is_rtl else 'Learn practical ways to reduce disease risks and maintain healthier plants.' }}
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h3>
+                    {{ 'الحسابات الشخصية' if is_rtl else 'Personal Accounts' }}
+                </h3>
+                <p>
+                    {{ 'أنشئ حساباً واستمتع بتجربة FloraSense الشخصية.' if is_rtl else 'Create an account and access your personalized FloraSense experience.' }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section-padding" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                {{ 'كيف يعمل النظام' if is_rtl else 'HOW IT WORKS' }}
+            </span>
+
+            <h2>
+                {{ 'ثلاث خطوات بسيطة.' if is_rtl else 'Three Simple Steps.' }}
+            </h2>
+
+            <p>
+                {{ 'ابدأ بتحليل نباتاتك باستخدام الذكاء الاصطناعي في خطوات بسيطة.' if is_rtl else 'Get started with intelligent plant analysis in just a few steps.' }}
+            </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step">
+                <div class="step-number">01</div>
+
+                <h3>
+                    {{ 'ارفع صورة الورقة' if is_rtl else 'Upload a Leaf Image' }}
+                </h3>
+
+                <p>
+                    {{ 'اختر صورة واضحة لورقة النبات التي تريد تحليلها.' if is_rtl else 'Select a clear image of the plant leaf you want to analyze.' }}
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+
+                <h3>
+                    {{ 'تحليل الذكاء الاصطناعي' if is_rtl else 'AI Analysis' }}
+                </h3>
+
+                <p>
+                    {{ 'يقوم نموذج الذكاء الاصطناعي بتحليل الصورة وإنشاء أفضل ثلاثة توقعات.' if is_rtl else 'Our trained AI model analyzes the image and generates its top three predictions.' }}
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+
+                <h3>
+                    {{ 'اكتشف النتائج' if is_rtl else 'Explore the Results' }}
+                </h3>
+
+                <p>
+                    {{ 'اطّلع على معلومات المرض والأعراض والعلاج ونصائح الوقاية.' if is_rtl else 'View possible disease information, symptoms, treatment, and prevention advice.' }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI DIAGNOSIS -->
+
+<section class="section-padding diagnosis-section" id="diagnosis">
+
+    <div class="container diagnosis-grid">
+
+        <div class="diagnosis-text">
+
+            <span class="section-label">
+                {{ 'جرّب نظام الذكاء الاصطناعي' if is_rtl else 'TRY OUR AI SYSTEM' }}
+            </span>
+
+            <h2>
+                {{ 'اطمئن على صحة نباتك.' if is_rtl else 'Give Your Plant a Health Check.' }}
+            </h2>
+
+            <p>
+                {{ 'ارفع صورة لورقة نبات ودع FloraSense AI يقوم بتحليلها.' if is_rtl else 'Upload a photograph of a plant leaf and let FloraSense AI analyze it.' }}
+            </p>
+
+            <p>
+                {{ 'سيقوم النظام بفحص الصورة وإنشاء أكثر التوقعات احتمالاً وعرض معلومات مفيدة عن صحة النبات.' if is_rtl else 'The system will examine the image, generate its most likely predictions, and display relevant plant health information.' }}
+            </p>
+
+            <div class="diagnosis-list">
+
+                ✓ {{ 'التحقق من جودة الصورة' if is_rtl else 'Image quality validation' }}<br>
+
+                ✓ {{ 'توقعات بالذكاء الاصطناعي' if is_rtl else 'AI-powered predictions' }}<br>
+
+                ✓ {{ 'معلومات عن الأمراض' if is_rtl else 'Disease information' }}<br>
+
+                ✓ {{ 'توصيات العناية والوقاية' if is_rtl else 'Care and prevention recommendations' }}
+
+            </div>
+
+        </div>
+
+
+        <div class="upload-card">
+
+            <h3>
+                {{ 'تشخيص النبات' if is_rtl else 'Plant Diagnosis' }}
+            </h3>
+
+            <p>
+                {{ 'ارفع صورة واضحة بصيغة JPG أو JPEG أو PNG.' if is_rtl else 'Upload a clear JPG, JPEG, or PNG image.' }}
+            </p>
+
+            <!-- IMPORTANT: name="file" matches app.py -->
+
+            <form action="{{ url_for('predict') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  id="uploadForm">
+
+                <label for="image" class="upload-area">
+
+                    <div class="upload-icon">📷</div>
+
+                    <strong>
+                        {{ 'اضغط هنا لرفع صورة النبات' if is_rtl else 'Click to upload your plant image' }}
+                    </strong>
+
+                    <small>
+                        JPG, JPEG, PNG — {{ 'الحد الأقصى 10 ميغابايت' if is_rtl else 'Maximum 10 MB' }}
+                    </small>
+
+                    <input type="file"
+                           id="image"
+                           name="file"
+                           accept=".jpg,.jpeg,.png"
+                           required>
+
+                </label>
+
+                <img id="preview" alt="Selected plant image preview">
+
+                <div id="fileName" class="file-name"></div>
+
+                <button type="submit"
+                        class="btn btn-gold upload-button">
+
+                    {{ 'حلّل نباتي ←' if is_rtl else 'Analyze My Plant →' }}
+
+                </button>
+
+                <p class="upload-note">
+                    {{ 'يرجى رفع صورة واضحة لورقة النبات.' if is_rtl else 'Please upload a clear photograph of a plant leaf.' }}
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACCOUNT ACCESS -->
+
+<section class="section-padding account-section" id="login">
+
+    <div class="container">
+
+        <div class="account-content">
+
+            <span class="section-label">
+                {{ 'مساحتك الشخصية للعناية بالنباتات' if is_rtl else 'YOUR PERSONAL PLANT CARE SPACE' }}
+            </span>
+
+            <h2>
+                {{ 'مرحباً بك في FloraSense AI.' if is_rtl else 'Welcome to FloraSense AI.' }}
+            </h2>
+
+            <p>
+                {{ 'أنشئ حسابك الشخصي للوصول إلى خدمات FloraSense. سجّل الدخول للمتابعة أو أنشئ حساباً جديداً للبدء.' if is_rtl else 'Create your personal account to access your FloraSense experience. Sign in to continue, or register to get started.' }}
+            </p>
+
+            <div class="account-buttons">
+
+                <a href="{{ url_for('login') }}"
+                   class="btn account-login">
+
+                    {{ 'تسجيل الدخول إلى حسابك' if is_rtl else 'Login to Your Account' }}
+
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                   class="btn account-register">
+
+                    {{ 'إنشاء حساب جديد' if is_rtl else 'Create an Account' }}
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="section-padding" id="contact">
+
+    <div class="container contact-grid">
+
+        <div class="contact-info">
+
+            <span class="section-label">
+                {{ 'تواصل معنا' if is_rtl else 'GET IN TOUCH' }}
+            </span>
+
+            <h2>
+                {{ 'معاً نحو مستقبل أكثر خضرة.' if is_rtl else "Let's Grow a Greener Future." }}
+            </h2>
+
+            <p>
+                {{ 'هل لديك أسئلة أو اقتراحات أو أفكار حول FloraSense AI؟ يسعدنا معرفة رأيك.' if is_rtl else 'Have questions, suggestions, or ideas about FloraSense AI? We would love to hear from you.' }}
+            </p>
+
+            <div class="contact-details">
+
+                <div>🌱 FloraSense AI Project</div>
+
+                <div>
+                    💻 {{ 'الذكاء الاصطناعي وهندسة البرمجيات' if is_rtl else 'Artificial Intelligence & Software Engineering' }}
+                </div>
+
+                <div>
+                    🌍 {{ 'الزراعة الذكية من أجل مستقبل أفضل' if is_rtl else 'Smart Agriculture for a Better Future' }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form class="contact-form"
+              onsubmit="event.preventDefault(); alert(messageSent);">
+
+            <input type="text"
+                   placeholder="{{ 'اسمك' if is_rtl else 'Your Name' }}"
+                   aria-label="Your Name"
+                   required>
+
+            <input type="email"
+                   placeholder="{{ 'بريدك الإلكتروني' if is_rtl else 'Your Email' }}"
+                   aria-label="Your Email"
+                   required>
+
+            <textarea placeholder="{{ 'اكتب رسالتك هنا' if is_rtl else 'Your Message' }}"
+                      aria-label="Your Message"
+                      required></textarea>
+
+            <button type="submit" class="btn account-login">
+
+                {{ 'إرسال الرسالة ←' if is_rtl else 'Send Message →' }}
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div class="footer-logo">
+            🌿 FloraSense<span>AI</span>
+        </div>
+
+        <p>
+            © 2026 FloraSense AI.
+            {{ 'جميع الحقوق محفوظة.' if is_rtl else 'All rights reserved.' }}
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#home">
+                {{ 'الرئيسية' if is_rtl else 'Home' }}
+            </a>
+
+            <a href="#about">
+                {{ 'من نحن' if is_rtl else 'About' }}
+            </a>
+
+            <a href="#features">
+                {{ 'المميزات' if is_rtl else 'Features' }}
+            </a>
+
+            <a href="{{ url_for('login') }}">
+                {{ 'دخول' if is_rtl else 'Login' }}
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const isArabic = document.documentElement.lang === "ar";
+
+    const messageSent = isArabic
+        ? "شكراً لاهتمامك بمشروع FloraSense AI!"
+        : "Thank you for your interest in FloraSense AI!";
+
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+        });
+
+    });
+
+
+    // Image preview
+
+    const imageInput = document.getElementById("image");
+    const preview = document.getElementById("preview");
+    const fileName = document.getElementById("fileName");
+    const uploadForm = document.getElementById("uploadForm");
+
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            preview.style.display = "none";
+            preview.removeAttribute("src");
+            fileName.textContent = "";
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert(
+                isArabic
+                    ? "يرجى اختيار صورة JPG أو JPEG أو PNG."
+                    : "Please select a JPG, JPEG, or PNG image."
+            );
+
+            this.value = "";
+            preview.style.display = "none";
+            fileName.textContent = "";
+
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+
+            alert(
+                isArabic
+                    ? "يجب ألا يتجاوز حجم الصورة 10 ميغابايت."
+                    : "Image size must not exceed 10 MB."
+            );
+
+            this.value = "";
+            preview.style.display = "none";
+            fileName.textContent = "";
+
+            return;
+        }
+
+        fileName.textContent = (
+            isArabic ? "الصورة المختارة: " : "Selected: "
+        ) + file.name;
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+    });
+
+
+    // Upload validation
+
+    uploadForm.addEventListener("submit", function (event) {
+
+        if (!imageInput.files.length) {
+
+            event.preventDefault();
+
+            alert(
+                isArabic
+                    ? "يرجى اختيار صورة النبات أولاً."
+                    : "Please select a plant image first."
+            );
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

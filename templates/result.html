@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="{{ 'ar' if lang|default('en') == 'ar' else 'en' }}"
+      dir="{{ 'rtl' if lang|default('en') == 'ar' else 'ltr' }}">
+
+{% set ar = lang|default('en') == 'ar' %}
+{% set is_unknown = disease == 'Unknown' %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ 'نتيجة الفحص | FloraSense AI' if ar else 'Detection Result | FloraSense AI' }}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* =====================================
+           BOLD BOTANICAL GREEN PALETTE
+        ===================================== */
+
+        :root {
+            --green: #174B35;
+            --green2: #267A45;
+            --green3: #65A765;
+
+            --cream: #F5F8F1;
+            --white: #FFFFFF;
+            --mint: #DDEBDD;
+
+            --gold: #C5A45D;
+
+            --text: #263D2D;
+            --muted: #748276;
+            --border: #DCE7D9;
+
+            --shadow: 0 18px 48px rgba(23, 75, 53, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(
+                    circle at 8% 15%,
+                    rgba(101, 167, 101, .16),
+                    transparent 27%
+                ),
+                radial-gradient(
+                    circle at 92% 35%,
+                    rgba(38, 122, 69, .09),
+                    transparent 24%
+                ),
+                var(--cream);
+
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--green);
+            color: white;
+
+            padding: 18px max(6%, calc((100% - 1240px) / 2));
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+            flex-wrap: wrap;
+
+            box-shadow: 0 8px 28px rgba(23, 75, 53, .18);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -.6px;
+        }
+
+        html[dir="rtl"] .logo {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #E7F0E5;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .language-btn {
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            padding: 8px 17px;
+            border-radius: 999px;
+        }
+
+        /* PAGE CONTAINER */
+
+        .container {
+            width: min(90%, 1120px);
+            margin: 54px auto 70px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-heading h1 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(29px, 4vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        html[dir="rtl"] .page-heading h1 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+
+            border-radius: 25px;
+            padding: clamp(22px, 3.2vw, 36px);
+
+            margin-bottom: 25px;
+
+            box-shadow: var(--shadow);
+            transition: box-shadow .25s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 22px 55px rgba(23, 75, 53, .14);
+        }
+
+        /* MAIN RESULT */
+
+        .result-main {
+            display: grid;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+
+            gap: clamp(25px, 4vw, 45px);
+            align-items: center;
+        }
+
+        .plant-image {
+            width: 100%;
+            height: 390px;
+
+            object-fit: cover;
+
+            border-radius: 21px;
+            border: 6px solid #EDF4E9;
+
+            box-shadow: 0 12px 28px rgba(23, 75, 53, .13);
+
+            background: var(--mint);
+        }
+
+        .result-label {
+            display: inline-block;
+
+            background: var(--mint);
+            color: var(--green2);
+
+            border: 1px solid #C9DDC6;
+
+            padding: 9px 16px;
+            border-radius: 999px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 17px;
+        }
+
+        .result-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+
+            font-size: clamp(27px, 3vw, 35px);
+            line-height: 1.25;
+
+            margin-bottom: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        html[dir="rtl"] .result-content h2 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .result-content > p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .plant-type {
+            display: inline-block;
+
+            background: var(--mint);
+            color: var(--green2);
+
+            border: 1px solid #C9DDC6;
+
+            padding: 9px 16px;
+            border-radius: 999px;
+
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* CONFIDENCE */
+
+        .confidence-box {
+            background: linear-gradient(
+                135deg,
+                #F3F8F0,
+                #DDEBDD
+            );
+
+            border: 1px solid #CFE0CA;
+
+            padding: 19px 20px;
+            border-radius: 17px;
+
+            margin-top: 23px;
+        }
+
+        .confidence-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 13px;
+            gap: 10px;
+        }
+
+        .confidence-top strong {
+            color: var(--green);
+        }
+
+        .confidence-top strong:first-child {
+            font-size: 14px;
+        }
+
+        .confidence-top strong:last-child {
+            font-size: 20px;
+            color: var(--green2);
+        }
+
+        .progress {
+            width: 100%;
+            height: 11px;
+
+            background: #D2E2CE;
+
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+
+            background: linear-gradient(
+                90deg,
+                #267A45,
+                #65A765
+            );
+
+            border-radius: 20px;
+        }
+
+        /* UNKNOWN NOTICE */
+
+        .notice {
+            background: #F8F3E7;
+            border: 1px solid #E9DFC3;
+
+            border-left: 4px solid var(--gold);
+            border-radius: 14px;
+
+            padding: 16px 18px;
+            margin-top: 20px;
+
+            color: #76623B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        html[dir="rtl"] .notice {
+            border-left: 1px solid #E9DFC3;
+            border-right: 4px solid var(--gold);
+        }
+
+        /* SECTION HEADINGS */
+
+        .panel-heading {
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            color: var(--green);
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        .info-description {
+            line-height: 1.9;
+            font-size: 14px;
+            color: #526653;
+            margin-bottom: 17px;
+        }
+
+        /* CARE INFORMATION */
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .care-box {
+            background: linear-gradient(
+                145deg,
+                #FCFEFA,
+                #F1F6ED
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            padding: 23px;
+            min-height: 155px;
+
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .care-box:hover {
+            transform: translateY(-3px);
+            border-color: #A9CBA3;
+        }
+
+        .care-box h3 {
+            color: var(--green2);
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .care-box ul {
+            padding-left: 20px;
+        }
+
+        html[dir="rtl"] .care-box ul {
+            padding-left: 0;
+            padding-right: 20px;
+        }
+
+        .care-box li {
+            color: #526653;
+            line-height: 1.8;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        /* CHEMICAL INFORMATION */
+
+        .chemical-box {
+            background: linear-gradient(
+                145deg,
+                #FCFEFA,
+                #F1F6ED
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            padding: 24px;
+            margin-bottom: 15px;
+        }
+
+        .chemical-box h3 {
+            color: var(--green2);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .chemical-box p {
+            color: #526653;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 8px;
+        }
+
+        .chemical-warning {
+            border-radius: 15px;
+
+            border: 1px solid #E9DFC3;
+            border-left: 4px solid var(--gold);
+
+            background: #F8F3E7;
+
+            padding: 18px 20px;
+
+            color: #76623B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        html[dir="rtl"] .chemical-warning {
+            border-left: 1px solid #E9DFC3;
+            border-right: 4px solid var(--gold);
+        }
+
+        .chemical-warning p {
+            margin-top: 7px;
+        }
+
+        .empty-message {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* OTHER PREDICTIONS */
+
+        .prediction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .prediction-item {
+            background: #F7FAF4;
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+            padding: 19px 20px;
+        }
+
+        .prediction-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .prediction-name {
+            font-size: 14px;
+            line-height: 1.6;
+
+            font-weight: 700;
+            color: var(--green);
+
+            overflow-wrap: anywhere;
+        }
+
+        .prediction-percent {
+            color: var(--green2);
+            font-size: 15px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            justify-content: center;
+
+            flex-wrap: wrap;
+            gap: 13px;
+
+            margin: 38px 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+
+            padding: 14px 25px;
+            border-radius: 999px;
+
+            min-width: 175px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: .2s;
+
+            box-shadow: 0 7px 18px rgba(23, 75, 53, .10);
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                #174B35,
+                #267A45
+            );
+
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 22px rgba(23, 75, 53, .22);
+        }
+
+        .btn-secondary {
+            background: #DDEBDD;
+            color: var(--green);
+
+            border: 1px solid #C9DDC6;
+        }
+
+        .btn-secondary:hover {
+            background: #CFE3CD;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--green);
+            color: #E7F0E5;
+
+            text-align: center;
+            padding: 27px 20px;
+
+            font-size: 13px;
+            margin-top: 60px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .container {
+                width: 92%;
+                margin-top: 35px;
+            }
+
+            .result-main {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .plant-image {
+                height: min(340px, 68vw);
+            }
+
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                border-radius: 21px;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                justify-content: center;
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px 17px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .container {
+                width: 93%;
+                margin-top: 28px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .result-content h2 {
+                font-size: 25px;
+            }
+
+            .confidence-top strong:last-child {
+                font-size: 18px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        FloraSense <span>AI</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            {{ 'الرئيسية' if ar else 'Home' }}
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            {{ 'لوحة التحكم' if ar else 'Dashboard' }}
+        </a>
+
+        <a href="{{ url_for('my_plants') }}">
+            {{ 'نباتاتي' if ar else 'My Plants' }}
+        </a>
+
+        <a class="language-btn"
+           href="{{ url_for('set_language', lang='en' if ar else 'ar') }}">
+            {{ 'English' if ar else 'العربية' }}
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-heading">
+
+        <h1>
+            {{ 'نتيجة تحليل النبات 🌿' if ar else 'Plant Analysis Result 🌿' }}
+        </h1>
+
+        <p>
+
+            {% if is_unknown %}
+
+                {{ 'لم يتمكن النموذج من تحديد فئة مناسبة لهذه الصورة.' if ar
+                   else 'The model could not identify a suitable class for this image.' }}
+
+            {% else %}
+
+                {{ 'إليك نتائج تحليل الصورة والمعلومات المتعلقة بنباتك.' if ar
+                   else 'Here are the analysis results and information about your plant.' }}
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+
+    <!-- MAIN RESULT -->
+
+    <section class="panel">
+
+        <div class="result-main">
+
+            <div>
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=image_filename) }}"
+                    alt="Uploaded plant"
+                    class="plant-image"
+                >
+
+            </div>
+
+
+            <div class="result-content">
+
+                <span class="result-label">
+                    {{ 'نتيجة الذكاء الاصطناعي' if ar else 'AI Detection Result' }}
+                </span>
+
+
+                <h2>
+
+                    {{ ('غير معروف' if ar else 'Unknown') if is_unknown
+                       else disease.replace('_', ' ').replace('__', ' ') }}
+
+                </h2>
+
+
+                <p>
+
+                    {% if is_unknown %}
+
+                        {{ 'الصورة لم تحصل على درجة ثقة كافية لتقديم تصنيف. جرّب صورة واضحة لورقة نبات مدعوم. هذا لا يعني بالضرورة أن الصورة ليست لنبات؛ قد تكون خارج الفئات التي تدرب عليها النموذج.' if ar
+                           else 'The image did not reach the confidence threshold for a classification. Try a clear photo of a supported plant leaf. This does not necessarily mean the image is not a plant; it may be outside the classes used to train the model.' }}
+
+                    {% else %}
+
+                        {{ info.description if info and info.description else
+                           ('لا توجد معلومات إضافية متاحة لهذا المرض.' if ar
+                            else 'No additional information is available for this disease.') }}
+
+                    {% endif %}
+
+                </p>
+
+
+                {% if is_unknown %}
+
+                    <div class="notice">
+
+                        {{ 'لم يتم إصدار تشخيص لهذه الصورة. نسبة الثقة المنخفضة لا تحدد نوع الصورة، وقد يخطئ النموذج أحياناً مع الصور غير المدعومة.' if ar
+                           else 'No diagnosis was produced for this image. A low confidence score does not identify the image type, and the model may sometimes make mistakes on unsupported images.' }}
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if info and info.plant and not is_unknown %}
+
+                    <span class="plant-type">
+                        🌱 {{ info.plant }}
+                    </span>
+
+                {% endif %}
+
+
+                <!-- CONFIDENCE -->
+
+                <div class="confidence-box">
+
+                    <div class="confidence-top">
+
+                        <strong>
+
+                            {% if is_unknown %}
+
+                                {{ 'ثقة النموذج (ليست تشخيصاً)' if ar else 'Model confidence (not a diagnosis)' }}
+
+                            {% else %}
+
+                                {{ 'نسبة الثقة' if ar else 'Confidence Level' }}
+
+                            {% endif %}
+
+                        </strong>
+
+
+                        <strong>
+                            {{ "%.2f"|format(confidence|float) }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div class="progress-fill"
+                             style="width: {{ [0, [confidence|float, 100]|min]|max }}%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISEASE CARE INFORMATION -->
+
+    {% if info and not is_unknown %}
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <h2>
+                {{ 'معلومات العناية بالنبات' if ar else 'Plant Care Information' }}
+            </h2>
+
+            <p>
+                {{ 'تعرف على أعراض المرض وطرق الوقاية والإدارة.' if ar
+                   else 'Learn about symptoms, prevention and disease management.' }}
+            </p>
+
+        </div>
+
+
+        <div class="care-grid">
+
+            <div class="care-box">
+
+                <h3>
+                    🔍 {{ 'الأعراض' if ar else 'Symptoms' }}
+                </h3>
+
+                <p class="info-description">
+
+                    {{ info.symptoms or ('لا توجد معلومات متاحة.' if ar else 'No information available.') }}
+
+                </p>
+
+            </div>
+
+
+            <div class="care-box">
+
+                <h3>
+                    🩺 {{ 'العلاج وإجراءات المكافحة' if ar else 'Treatment & Management' }}
+                </h3>
+
+                <p class="info-description">
+
+                    {{ info.treatment or ('لا توجد معلومات متاحة.' if ar else 'No information available.') }}
+
+                </p>
+
+            </div>
+
+
+            <div class="care-box">
+
+                <h3>
+                    🌿 {{ 'الوقاية' if ar else 'Prevention' }}
+                </h3>
+
+                <p class="info-description">
+
+                    {{ info.prevention or ('لا توجد معلومات متاحة.' if ar else 'No information available.') }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- CHEMICAL INFORMATION -->
+
+    {% if chemical_info and not is_unknown %}
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <h2>
+                {{ 'معلومات المكافحة الكيميائية' if ar else 'Chemical Control Information' }}
+            </h2>
+
+            <p>
+                {{ 'معلومات تعليمية حول خيارات المكافحة المحتملة.' if ar
+                   else 'Educational information about possible control options.' }}
+            </p>
+
+        </div>
+
+
+        {% if chemical_info.type %}
+
+        <p class="info-description">
+
+            <strong>
+                {{ 'نوع المكافحة:' if ar else 'Control type:' }}
+            </strong>
+
+            {{ chemical_info.type }}
+
+        </p>
+
+        {% endif %}
+
+
+        {% if chemical_info.products %}
+
+            {% for product in chemical_info.products %}
+
+            <div class="chemical-box">
+
+                <h3>
+                    {{ 'معلومات المنتج' if ar else 'Product Information' }}
+                </h3>
+
+
+                <p>
+
+                    <strong>
+                        {{ 'المادة الفعالة:' if ar else 'Active ingredient:' }}
+                    </strong>
+
+                    {{ product.active_ingredient }}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        {{ 'الفئة:' if ar else 'Category:' }}
+                    </strong>
+
+                    {{ product.category }}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        {{ 'الغرض:' if ar else 'Purpose:' }}
+                    </strong>
+
+                    {{ product.purpose }}
+
+                </p>
+
+
+                {% if product.note %}
+
+                <p>
+
+                    <strong>
+                        {{ 'ملاحظة:' if ar else 'Note:' }}
+                    </strong>
+
+                    {{ product.note }}
+
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+
+                {{ 'لا توجد معلومات عن منتجات المكافحة.' if ar
+                   else 'No chemical control product information is available.' }}
+
+            </p>
+
+        {% endif %}
+
+
+        {% if chemical_info.warning %}
+
+        <div class="chemical-warning">
+
+            <strong>
+                ⚠️ {{ 'تنبيه مهم' if ar else 'Important Warning' }}
+            </strong>
+
+            <p>
+                {{ chemical_info.warning }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- OTHER PREDICTIONS -->
+
+    {% if top_predictions and not is_unknown %}
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <h2>
+                {{ 'النتائج الأخرى المحتملة' if ar else 'Other Possible Predictions' }}
+            </h2>
+
+            <p>
+                {{ 'احتمالات التصنيف الأخرى التي حللها النموذج.' if ar
+                   else 'Other classification possibilities detected by the model.' }}
+            </p>
+
+        </div>
+
+
+        <div class="prediction-list">
+
+            {% for prediction in top_predictions %}
+
+            <div class="prediction-item">
+
+                <div class="prediction-info">
+
+                    <span class="prediction-name">
+
+                        {{ prediction.disease.replace('_', ' ').replace('__', ' ') }}
+
+                    </span>
+
+
+                    <span class="prediction-percent">
+
+                        {{ "%.2f"|format(prediction.confidence|float) }}%
+
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-fill"
+                         style="width: {{ [0, [prediction.confidence|float, 100]|min]|max }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('home') }}" class="btn btn-primary">
+
+            {{ 'تحليل صورة جديدة' if ar else 'Analyze Another Image' }}
+
+        </a>
+
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+
+            {{ 'لوحة التحكم' if ar else 'Go to Dashboard' }}
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+
+        © 2026 FloraSense AI.
+
+        {{ 'جميع الحقوق محفوظة.' if ar else 'All rights reserved.' }}
+
+    </p>
+
+</footer>
+
+</body>
+</html>

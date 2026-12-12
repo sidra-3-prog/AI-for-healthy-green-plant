@@ -1,0 +1,782 @@
+
+{% set ar = lang|default('en') == 'ar' %}
+
+<!DOCTYPE html>
+<html lang="{{ 'ar' if ar else 'en' }}" dir="{{ 'rtl' if ar else 'ltr' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ 'نباتاتي | FloraSense AI' if ar else 'My Plants | FloraSense AI' }}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f5f8f4;
+            color: #24352b;
+        }
+
+        body[dir="rtl"] {
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #267346;
+        }
+
+        nav .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #52645a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #267346;
+        }
+
+        .language-btn {
+            border: 1px solid #c5a45e;
+            color: #267346;
+            padding: 8px 13px;
+            border-radius: 20px;
+        }
+
+        .language-btn:hover {
+            background: #267346;
+            color: white;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #78877d;
+            line-height: 1.8;
+        }
+
+        .message {
+            padding: 14px 18px;
+            background: #eaf5ed;
+            color: #267346;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            margin-bottom: 35px;
+        }
+
+        .form-card h2 {
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #52645a;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfe8e0;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #267346;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .hint {
+            color: #87948b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #267346;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d6038;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .plant-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #edf1ed;
+            min-width: 0;
+        }
+
+        .plant-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .plant-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .plant-card h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .plant-type {
+            color: #819087;
+            font-size: 13px;
+        }
+
+        .status {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .due {
+            background: #fff0dc;
+            color: #a65d0a;
+        }
+
+        .upcoming {
+            background: #e7f4eb;
+            color: #267346;
+        }
+
+        .schedule {
+            background: #f6f9f6;
+            padding: 17px;
+            border-radius: 12px;
+            margin: 18px 0;
+        }
+
+        .schedule h4 {
+            color: #267346;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .schedule-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-row span:first-child {
+            color: #77857c;
+        }
+
+        .schedule-row strong {
+            color: #34483a;
+            text-align: end;
+        }
+
+        .notes {
+            color: #758379;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .actions form {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .water-btn, .delete-btn {
+            width: 100%;
+            padding: 11px 8px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .water-btn {
+            background: #267346;
+            color: white;
+        }
+
+        .water-btn:hover {
+            background: #1d6038;
+        }
+
+        .delete-btn {
+            background: #fff0f0;
+            color: #c64b4b;
+        }
+
+        .delete-btn:hover {
+            background: #ffe1e1;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 18px;
+            color: #819087;
+            line-height: 1.8;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #849188;
+            font-size: 13px;
+        }
+
+        /* RTL SUPPORT */
+
+        body[dir="rtl"] input,
+        body[dir="rtl"] textarea {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .schedule-row strong {
+            text-align: start;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+            nav {
+                flex-direction: column;
+                gap: 17px;
+            }
+
+            nav .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .form-grid,
+            .plants-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .plant-top {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">🌿 FloraSense AI</div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            {{ 'الرئيسية' if ar else 'Home' }}
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            {{ 'لوحة التحكم' if ar else 'Dashboard' }}
+        </a>
+
+        <a href="{{ url_for('my_plants') }}">
+            {{ 'نباتاتي' if ar else 'My Plants' }}
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            {{ 'تسجيل الخروج' if ar else 'Logout' }}
+        </a>
+
+        <a class="language-btn"
+           href="{{ url_for('set_language', lang='en' if ar else 'ar') }}">
+            {{ 'English' if ar else 'العربية' }}
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+
+    <section class="header">
+
+        <h1>
+            {{ 'نباتاتي' if ar else 'My Plants' }} 🌱
+        </h1>
+
+        <p>
+            {{ 'أدر نباتاتك ونظّم معلوماتها وتابع مواعيد ريّها.' if ar else 'Manage your plants, organize their information, and keep track of their watering schedules.' }}
+        </p>
+
+    </section>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- ADD PLANT FORM -->
+
+    <section class="form-card">
+
+        <h2>
+            ＋ {{ 'إضافة نبات جديد' if ar else 'Add a New Plant' }}
+        </h2>
+
+        <form method="POST" action="{{ url_for('my_plants') }}">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="plant_name">
+                        {{ 'اسم النبات *' if ar else 'Plant Name *' }}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="plant_name"
+                        name="plant_name"
+                        placeholder="{{ 'مثال: نبتة الطماطم الخاصة بي' if ar else 'Example: My Tomato Plant' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="plant_type">
+                        {{ 'نوع النبات' if ar else 'Plant Type' }}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="plant_type"
+                        name="plant_type"
+                        placeholder="{{ 'مثال: طماطم' if ar else 'Example: Tomato' }}"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="watering_interval">
+                        {{ 'فترة الري (بالأيام) *' if ar else 'Watering Interval (Days) *' }}
+                    </label>
+
+                    <input
+                        type="number"
+                        id="watering_interval"
+                        name="watering_interval"
+                        value="3"
+                        min="1"
+                        max="365"
+                        required
+                    >
+
+                    <span class="hint">
+                        {{ 'مثال: 3 تعني الري كل ثلاثة أيام.' if ar else 'Example: 3 means every three days.' }}
+                    </span>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="last_watered">
+                        {{ 'تاريخ آخر عملية ري' if ar else 'Last Watered Date' }}
+                    </label>
+
+                    <input
+                        type="date"
+                        id="last_watered"
+                        name="last_watered"
+                    >
+
+                    <span class="hint">
+                        {{ 'اتركه فارغاً إذا أردت البدء من اليوم.' if ar else 'Leave empty if you want to start from today.' }}
+                    </span>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label for="notes">
+                        {{ 'ملاحظات حول النبات' if ar else 'Plant Notes' }}
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        placeholder="{{ 'اكتب معلومات إضافية عن نباتك...' if ar else 'Write additional information about your plant...' }}"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                + {{ 'إضافة النبات' if ar else 'Add Plant' }}
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PLANT COLLECTION -->
+
+    <h2 class="section-title">
+        🌿 {{ 'مجموعة نباتاتك' if ar else 'Your Plant Collection' }}
+    </h2>
+
+
+    {% if plants %}
+
+        <section class="plants-grid">
+
+            {% for plant in plants %}
+
+                <article class="plant-card">
+
+                    <div class="plant-top">
+
+                        <div>
+
+                            <div class="plant-icon">🪴</div>
+
+                            <h3>{{ plant[1] }}</h3>
+
+                            <p class="plant-type">
+                                {{ plant[2] or ('نوع النبات غير محدد' if ar else 'Plant type not specified') }}
+                            </p>
+
+                        </div>
+
+
+                        {% if plant[7] and plant[7] <= today %}
+
+                            <span class="status due">
+                                💧 {{ 'حان موعد الري' if ar else 'Watering Due' }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="status upcoming">
+                                ✓ {{ 'مجدول' if ar else 'Scheduled' }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- WATERING INFORMATION -->
+
+                    <div class="schedule">
+
+                        <h4>
+                            💧 {{ 'جدول الري' if ar else 'Watering Schedule' }}
+                        </h4>
+
+
+                        <div class="schedule-row">
+
+                            <span>
+                                {{ 'فترة الري' if ar else 'Watering interval' }}
+                            </span>
+
+                            <strong>
+                                {{ 'كل' if ar else 'Every' }}
+                                {{ plant[5] }}
+                                {{ 'أيام' if ar else 'days' }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span>
+                                {{ 'آخر عملية ري' if ar else 'Last watered' }}
+                            </span>
+
+                            <strong>
+                                {{ plant[6].strftime('%Y-%m-%d') if plant[6] else ('غير مسجل' if ar else 'Not recorded') }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span>
+                                {{ 'موعد الري القادم' if ar else 'Next watering' }}
+                            </span>
+
+                            <strong>
+                                {{ plant[7].strftime('%Y-%m-%d') if plant[7] else ('غير مجدول' if ar else 'Not scheduled') }}
+                            </strong>
+
+                        </div>
+
+
+                        {% if plant[7] %}
+
+                            <div class="schedule-row">
+
+                                <span>
+                                    {{ 'الحالة' if ar else 'Status' }}
+                                </span>
+
+                                <strong>
+
+                                    {% if plant[7] < today %}
+
+                                        {{ 'متأخر' if ar else 'Overdue' }}
+
+                                    {% elif plant[7] == today %}
+
+                                        {{ 'مستحق اليوم' if ar else 'Due today' }}
+
+                                    {% else %}
+
+                                        {{ 'قريباً' if ar else 'Upcoming' }}
+
+                                    {% endif %}
+
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if plant[3] %}
+
+                        <p class="notes">
+                            <strong>
+                                {{ 'ملاحظات:' if ar else 'Notes:' }}
+                            </strong>
+
+                            {{ plant[3] }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="actions">
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('water_plant', plant_id=plant[0]) }}"
+                        >
+
+                            <button type="submit" class="water-btn">
+                                💧 {{ 'تم ري النبات' if ar else 'Mark as Watered' }}
+                            </button>
+
+                        </form>
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_plant', plant_id=plant[0]) }}"
+                            onsubmit="return confirm({{ ('هل أنت متأكد من حذف هذا النبات؟' if ar else 'Are you sure you want to delete this plant?')|tojson }});"
+                        >
+
+                            <button type="submit" class="delete-btn">
+                                {{ 'حذف' if ar else 'Delete' }}
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+
+    {% else %}
+
+        <section class="empty">
+
+            <div class="empty-icon">🌱</div>
+
+            <h3>
+                {{ 'لم تتم إضافة أي نبات بعد' if ar else 'No plants added yet' }}
+            </h3>
+
+            <p>
+                {{ 'ابدأ ببناء مجموعة نباتاتك باستخدام النموذج أعلاه.' if ar else 'Start building your plant collection using the form above.' }}
+            </p>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+    © 2026 FloraSense AI —
+    {{ 'نظام ذكي لاكتشاف أمراض النباتات' if ar else 'Intelligent Plant Disease Detection' }}
+</footer>
+
+
+</body>
+</html>

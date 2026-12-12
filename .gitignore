@@ -1,0 +1,32 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Secret environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Private uploaded images
+uploads/*
+!uploads/.gitkeep
+
+# Local database files
+*.sqlite3
+*.db
+
+# IDE settings
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+#Trained AI models
+*.keras
+*.h5
+# Dataset
+dataset/

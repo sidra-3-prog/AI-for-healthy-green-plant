@@ -1,0 +1,1270 @@
+
+{% set ar = lang|default('en') == 'ar' %}
+
+<!DOCTYPE html>
+<html lang="{{ 'ar' if ar else 'en' }}" dir="{{ 'rtl' if ar else 'ltr' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraSense AI | {{ 'لوحة التحكم' if ar else 'Dashboard' }}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #173f32;
+            --green-light: #245b45;
+            --mint: #e7f0e8;
+            --cream: #f7f7f0;
+            --gold: #c5a45e;
+            --text: #24372e;
+            --muted: #89958c;
+            --white: #ffffff;
+            --border: #e9eee7;
+            --shadow: 0 10px 35px rgba(30, 65, 47, .06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        html[dir="rtl"] body {
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: var(--green);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 55px;
+            padding-left: 8px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+        }
+
+        .brand-name span {
+            color: #d8bd7b;
+        }
+
+        .nav-label {
+            color: #9eb6a6;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0 0 15px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 15px;
+            margin-bottom: 7px;
+            border-radius: 12px;
+            color: #c5d5c9;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255,255,255,.13);
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid var(--gold);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-note {
+            padding: 18px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-note strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar-note p {
+            color: #b8cdbd;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 35px 42px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 20px;
+        }
+
+        .page-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .topbar h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--green);
+        }
+
+        html[dir="rtl"] .topbar h1,
+        html[dir="rtl"] .hero h2,
+        html[dir="rtl"] .section-heading h2,
+        html[dir="rtl"] .panel-title h3 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .language-btn {
+            border: 1px solid var(--gold);
+            background: white;
+            color: var(--green);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .language-btn:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 9px 15px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--mint);
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .profile small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .profile strong {
+            font-size: 12px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(115deg, #173f32, #2c674b);
+            border-radius: 22px;
+            padding: 34px 38px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 15px 35px rgba(23,63,50,.13);
+        }
+
+        .hero::after {
+            content: "🌿";
+            position: absolute;
+            right: 13%;
+            top: -35px;
+            font-size: 155px;
+            opacity: .10;
+            transform: rotate(-20deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+        }
+
+        .hero-tag {
+            color: #e4d09b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #d1e0d4;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 440px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 23px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+        }
+
+        .btn-gold {
+            background: #d8bd7b;
+            color: #203b2d;
+        }
+
+        .btn-gold:hover {
+            background: #e8d39d;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,.35);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,.1);
+        }
+
+        .hero-decoration {
+            position: relative;
+            z-index: 1;
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.08);
+            display: grid;
+            place-items: center;
+            font-size: 65px;
+            flex-shrink: 0;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 32px 0 17px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--green);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 21px;
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .stat-icon {
+            width: 41px;
+            height: 41px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .stat-icon.green { background: #e5f1e7; }
+        .stat-icon.gold { background: #f7f0df; }
+        .stat-icon.red { background: #fbe9e5; }
+        .stat-icon.blue { background: #e7eff6; }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .panel-title h3 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+        }
+
+        .panel-title a {
+            color: var(--green-light);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* HEALTH OVERVIEW */
+
+        .health-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .health-box {
+            background: #f7f9f5;
+            border-radius: 13px;
+            padding: 16px;
+        }
+
+        .health-box span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .health-box h3 {
+            font-size: 23px;
+            color: var(--green);
+            margin-top: 8px;
+        }
+
+        .health-box.healthy {
+            border-left: 3px solid #6b9d70;
+        }
+
+        .health-box.disease {
+            border-left: 3px solid #d58a72;
+        }
+
+        .health-note {
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--muted);
+            padding: 12px;
+            background: #f8f8f2;
+            border-radius: 10px;
+        }
+
+        /* WATERING */
+
+        .watering-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .watering-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            background: #f8faf6;
+            border-radius: 12px;
+            border: 1px solid #edf1e9;
+        }
+
+        .plant-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .plant-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            background: #e6f1e5;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .plant-info strong {
+            display: block;
+            font-size: 12px;
+            color: var(--green);
+            margin-bottom: 4px;
+        }
+
+        .plant-info small {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .status {
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status.overdue {
+            color: #a84c3c;
+            background: #fbe9e5;
+        }
+
+        .status.today {
+            color: #94712c;
+            background: #f8f0dc;
+        }
+
+        .status.upcoming {
+            color: #39704c;
+            background: #e6f1e7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 12px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* HISTORY */
+
+        .history-panel {
+            margin-top: 21px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: start;
+        }
+
+        .history-table th {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            padding: 12px 10px;
+            background: #f8faf6;
+            text-align: start;
+        }
+
+        .history-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #f0f2ed;
+            font-size: 11px;
+            color: var(--text);
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .history-table td strong {
+            color: var(--green);
+        }
+
+        .confidence {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #e7f2e7;
+            color: #39734b;
+            font-weight: 800;
+            font-size: 10px;
+        }
+
+        .image-link {
+            color: var(--green-light);
+            font-weight: 700;
+        }
+
+        .image-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 0 5px;
+            color: #9ba69d;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* RTL */
+
+        html[dir="rtl"] .sidebar {
+            left: auto;
+            right: 0;
+        }
+
+        html[dir="rtl"] .main {
+            margin-left: 0;
+            margin-right: 255px;
+        }
+
+        html[dir="rtl"] .brand {
+            padding-left: 0;
+            padding-right: 8px;
+        }
+
+        html[dir="rtl"] .nav-label {
+            margin-left: 0;
+            margin-right: 12px;
+            letter-spacing: 0;
+        }
+
+        html[dir="rtl"] .nav-link.active {
+            border-left: none;
+            border-right: 3px solid var(--gold);
+        }
+
+        html[dir="rtl"] .hero::after {
+            right: auto;
+            left: 13%;
+        }
+
+        html[dir="rtl"] .health-box.healthy,
+        html[dir="rtl"] .health-box.disease {
+            border-left: none;
+        }
+
+        html[dir="rtl"] .health-box.healthy {
+            border-right: 3px solid #6b9d70;
+        }
+
+        html[dir="rtl"] .health-box.disease {
+            border-right: 3px solid #d58a72;
+        }
+
+        html[dir="rtl"] .history-table {
+            direction: rtl;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .main {
+                padding: 28px 24px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 68px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+                margin-bottom: 40px;
+            }
+
+            .brand-name,
+            .nav-label,
+            .nav-link span:not(.nav-icon),
+            .sidebar-note {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-icon {
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 68px;
+                margin-right: 0;
+                width: calc(100% - 68px);
+                padding: 22px 14px;
+            }
+
+            html[dir="rtl"] .sidebar {
+                right: 0;
+                left: auto;
+            }
+
+            html[dir="rtl"] .main {
+                margin-right: 68px;
+                margin-left: 0;
+                width: calc(100% - 68px);
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .profile {
+                padding: 7px;
+            }
+
+            .profile div:last-child {
+                display: none;
+            }
+
+            .hero {
+                padding: 25px 21px;
+            }
+
+            .hero h2 {
+                font-size: 23px;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .history-panel {
+                overflow-x: auto;
+            }
+
+            .history-table {
+                min-width: 540px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .topbar-right {
+                gap: 7px;
+            }
+
+            .language-btn {
+                padding: 9px;
+            }
+
+            .health-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div class="brand-name">FloraSense <span>AI</span></div>
+        </div>
+
+        <p class="nav-label">
+            {{ 'مساحة العمل' if ar else 'WORKSPACE' }}
+        </p>
+
+        <a href="{{ url_for('home') }}" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>{{ 'الرئيسية' if ar else 'Home' }}</span>
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link active">
+            <span class="nav-icon">▦</span>
+            <span>{{ 'لوحة التحكم' if ar else 'Dashboard' }}</span>
+        </a>
+
+        <a href="{{ url_for('my_plants') }}" class="nav-link">
+            <span class="nav-icon">🌱</span>
+            <span>{{ 'نباتاتي' if ar else 'My Plants' }}</span>
+        </a>
+
+        <p class="nav-label" style="margin-top:30px;">
+            {{ 'الحساب' if ar else 'ACCOUNT' }}
+        </p>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            <span class="nav-icon">↪</span>
+            <span>{{ 'تسجيل الخروج' if ar else 'Logout' }}</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>
+                    🌿 {{ 'ازرع شيئاً جميلاً' if ar else 'Grow something beautiful' }}
+                </strong>
+                <p>
+                    {{ 'النباتات الصحية تبدأ بالاهتمام والمعرفة والعناية.' if ar else 'Healthy plants begin with attention, knowledge and care.' }}
+                </p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="page-label">
+                    {{ 'مساحتك الشخصية للعناية بالنباتات' if ar else 'YOUR PERSONAL PLANT SPACE' }}
+                </p>
+
+                <h1>{{ 'لوحة التحكم' if ar else 'Dashboard' }}</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <a class="language-btn"
+                   href="{{ url_for('set_language', lang='en' if ar else 'ar') }}">
+                    {{ 'English' if ar else 'العربية' }}
+                </a>
+
+                <div class="profile">
+                    <div class="avatar">🌿</div>
+                    <div>
+                        <small>{{ 'مرحباً بعودتك' if ar else 'Welcome back' }}</small>
+                        <strong>{{ session.get('user_name', 'Plant Lover') }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">
+                    FLORASENSE AI · {{ 'العناية الذكية بالنباتات' if ar else 'SMART PLANT CARE' }}
+                </p>
+
+                <h2>
+                    {% if ar %}
+                        عالم أكثر خضرة<br>يبدأ معك.
+                    {% else %}
+                        A greener world<br>starts with you.
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {{ 'اكتشف ما تحتاجه نباتاتك، واكتشف أمراض الأوراق باستخدام الذكاء الاصطناعي، وحافظ على صحة نباتاتك.' if ar else 'Discover what your plants need, detect leaf diseases with artificial intelligence, and keep every plant healthy.' }}
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="{{ url_for('home') }}" class="btn btn-gold">
+                        ✦ {{ 'حلّل نباتاً' if ar else 'Analyze a Plant' }}
+                    </a>
+
+                    <a href="{{ url_for('my_plants') }}" class="btn btn-outline">
+                        {{ 'نباتاتي' if ar else 'My Plants' }} →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">🌿</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <div class="section-heading">
+            <div>
+                <h2>{{ 'حديقتك في لمحة' if ar else 'Your Garden at a Glance' }}</h2>
+                <p>
+                    {{ 'نظرة سريعة على نشاط العناية بنباتاتك.' if ar else 'A quick overview of your plant care activity.' }}
+                </p>
+            </div>
+        </div>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">🪴</div>
+                </div>
+                <h3>{{ total_plants|default(0) }}</h3>
+                <p>{{ 'إجمالي النباتات' if ar else 'Total Plants' }}</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">🔬</div>
+                </div>
+                <h3>{{ total_diagnoses|default(0) }}</h3>
+                <p>{{ 'تشخيصات الذكاء الاصطناعي' if ar else 'AI Diagnoses' }}</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon red">💧</div>
+                </div>
+                <h3>{{ overdue_count|default(0) }}</h3>
+                <p>{{ 'مواعيد ري فائتة' if ar else 'Overdue Watering' }}</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon gold">☀️</div>
+                </div>
+                <h3>{{ due_today_count|default(0) }}</h3>
+                <p>{{ 'الري اليوم' if ar else 'Watering Today' }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- HEALTH + WATERING -->
+        <div class="section-heading">
+            <div>
+                <h2>{{ 'نظرة عامة على العناية بالنباتات' if ar else 'Plant Care Overview' }}</h2>
+                <p>
+                    {{ 'تابع حالة حديقتك واحتياجات نباتاتك.' if ar else 'Understand your garden and stay on top of its needs.' }}
+                </p>
+            </div>
+        </div>
+
+        <section class="content-grid">
+
+            <!-- HEALTH OVERVIEW -->
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>
+                        🌿 {{ 'نظرة عامة على صحة النباتات' if ar else 'Plant Health Overview' }}
+                    </h3>
+                </div>
+
+                {% set ns = namespace(healthy=0, diseased=0) %}
+
+                {% for record in history|default([]) %}
+
+                    {% set disease_name = record[2]|string|lower %}
+
+                    {% if 'healthy' in disease_name %}
+                        {% set ns.healthy = ns.healthy + 1 %}
+                    {% else %}
+                        {% set ns.diseased = ns.diseased + 1 %}
+                    {% endif %}
+
+                {% endfor %}
+
+                <div class="health-summary">
+
+                    <div class="health-box healthy">
+                        <span>
+                            {{ 'توقعات النباتات السليمة' if ar else 'Healthy Predictions' }}
+                        </span>
+                        <h3>{{ ns.healthy }}</h3>
+                    </div>
+
+                    <div class="health-box disease">
+                        <span>
+                            {{ 'توقعات الأمراض' if ar else 'Disease Predictions' }}
+                        </span>
+                        <h3>{{ ns.diseased }}</h3>
+                    </div>
+
+                </div>
+
+                <div class="health-note">
+                    ✨
+                    {{ 'تُحسب هذه الأرقام من سجلات التشخيص المتاحة في لوحة التحكم. وهي تمثل توقعات الذكاء الاصطناعي وليست تشخيصات مؤكدة مخبرياً.' if ar else 'These numbers are calculated from the diagnosis records available in your dashboard. They describe AI predictions, not laboratory-confirmed diagnoses.' }}
+                </div>
+
+            </div>
+
+
+            <!-- WATERING SCHEDULE -->
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>
+                        💧 {{ 'جدول الري' if ar else 'Watering Schedule' }}
+                    </h3>
+
+                    <a href="{{ url_for('my_plants') }}">
+                        {{ 'عرض الكل' if ar else 'View all' }} →
+                    </a>
+                </div>
+
+                <div class="watering-list">
+
+                    {% if watering_plants|default([]) %}
+
+                        {% for plant in watering_plants %}
+
+                            <div class="watering-item">
+
+                                <div class="plant-info">
+
+                                    <div class="plant-icon">🪴</div>
+
+                                    <div>
+                                        <strong>{{ plant[0] }}</strong>
+
+                                        <small>
+                                            {{ plant[1] or ('نبات' if ar else 'Plant') }}
+                                            ·
+                                            {{ 'كل' if ar else 'Every' }}
+                                            {{ plant[2] }}
+                                            {{ 'أيام' if ar else 'days' }}
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                                {% if plant[4] and plant[4] < today %}
+
+                                    <span class="status overdue">
+                                        {{ 'متأخر' if ar else 'Overdue' }}
+                                    </span>
+
+                                {% elif plant[4] and plant[4] == today %}
+
+                                    <span class="status today">
+                                        {{ 'اليوم' if ar else 'Today' }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status upcoming">
+                                        {{ 'قريباً' if ar else 'Upcoming' }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-state">
+                            <span>🌱</span>
+
+                            {{ 'لا توجد تذكيرات ري حالياً.' if ar else 'No watering reminders right now.' }}
+
+                            <br>
+
+                            {{ 'أضف نباتاتك لتنظيم جدول العناية بها.' if ar else 'Add plants to organize their care schedule.' }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DIAGNOSIS HISTORY -->
+        <section class="panel history-panel">
+
+            <div class="panel-title">
+
+                <div>
+                    <h3>
+                        {{ 'أحدث تشخيصات الذكاء الاصطناعي' if ar else 'Recent AI Diagnoses' }}
+                    </h3>
+
+                    <p style="color:var(--muted);font-size:11px;margin-top:5px;">
+                        {{ 'أحدث نتائج تحليل أمراض النباتات.' if ar else 'Your latest plant disease analysis results.' }}
+                    </p>
+                </div>
+
+                <a href="{{ url_for('home') }}">
+                    {{ 'تحليل جديد' if ar else 'New Analysis' }} →
+                </a>
+
+            </div>
+
+            {% if history|default([]) %}
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>{{ 'المرض / النتيجة' if ar else 'DISEASE / RESULT' }}</th>
+                            <th>{{ 'نسبة الثقة' if ar else 'CONFIDENCE' }}</th>
+                            <th>{{ 'التاريخ' if ar else 'DATE' }}</th>
+                            <th>{{ 'الصورة' if ar else 'IMAGE' }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in history %}
+
+                            <tr>
+                                <td>
+                                    <strong>
+                                        {{ record[2]|string
+                                            |replace('___', ' ')
+                                            |replace('__', ' ')
+                                            |replace('_', ' ') }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="confidence">
+                                        {{ "%.2f"|format(record[3]|float) }}%
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ record[4].strftime('%d %b %Y, %H:%M') if record[4] else '—' }}
+                                </td>
+
+                                <td>
+                                    <a class="image-link"
+                                       href="{{ url_for('uploaded_file', filename=record[1]) }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        {{ 'عرض الصورة' if ar else 'View Image' }} ↗
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <span>🔬</span>
+
+                    {{ 'لا يوجد سجل تشخيص حتى الآن.' if ar else 'No diagnosis history yet.' }}
+
+                    <br>
+
+                    {{ 'ابدأ أول تحليل لنباتاتك باستخدام الذكاء الاصطناعي!' if ar else 'Start your first AI plant analysis!' }}
+
+                    <br><br>
+
+                    <a href="{{ url_for('home') }}" class="btn btn-gold">
+                        {{ 'حلّل أول نبات لك' if ar else 'Analyze Your First Plant' }}
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer class="footer">
+            © 2026 FloraSense AI ·
+            {{ 'نظام ذكي للعناية بالنباتات' if ar else 'Intelligent Plant Care System' }}
+
+            <br>
+
+            {{ 'نحو مستقبل أكثر صحة، ورقةً بعد ورقة.' if ar else 'Growing a healthier tomorrow, one leaf at a time.' }}
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
